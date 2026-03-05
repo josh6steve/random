@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joshua Steve | Audio Engineer & Sound Designer</title>
+  <meta name="description" content="Professional audio engineering, mixing, mastering, and sound design. Transforming raw recordings into polished sonic experiences.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-tertiary: #1a1a25;
+      --text-primary: #f0f0f5;
+      --text-secondary: #a0a0b0;
+      --accent: #00d4aa;
+      --accent-hover: #00b894;
+      --accent-glow: rgba(0, 212, 170, 0.3);
+      --border: rgba(255, 255, 255, 0.1);
+      --gradient-1: #00d4aa;
+      --gradient-2: #00b4d8;
+      --gradient-3: #7209b7;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(10, 10, 15, 0.95);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo::before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 20px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.1); }
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 3rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 8rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(ellipse at 20% 50%, rgba(0, 180, 216, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(114, 9, 183, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(0, 212, 170, 0.1) 0%, transparent 50%);
+      z-index: 0;
+    }
+
+    .waveform-container {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 200px;
+      opacity: 0.3;
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 1400px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text .subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .hero-text .description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 3rem;
+      max-width: 500px;
+      line-height: 1.8;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-primary);
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--accent-glow);
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 2px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0, 212, 170, 0.1);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .studio-setup {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 1;
+      background: var(--bg-secondary);
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .studio-setup::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, var(--accent), transparent 30%);
+      animation: rotate 10s linear infinite;
+      opacity: 0.1;
+    }
+
+    @keyframes rotate {
+      100% { transform: rotate(360deg); }
+    }
+
+    .studio-content {
+      position: absolute;
+      inset: 2px;
+      background: var(--bg-secondary);
+      border-radius: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .freq-bars {
+      display: flex;
+      gap: 4px;
+      align-items: flex-end;
+      height: 150px;
+      margin-bottom: 2rem;
+    }
+
+    .bar {
+      width: 8px;
+      background: linear-gradient(to top, var(--accent), var(--gradient-2));
+      border-radius: 4px;
+      animation: equalize 1s ease-in-out infinite;
+    }
+
+    .bar:nth-child(1) { height: 40%; animation-delay: 0s; }
+    .bar:nth-child(2) { height: 70%; animation-delay: 0.1s; }
+    .bar:nth-child(3) { height: 50%; animation-delay: 0.2s; }
+    .bar:nth-child(4) { height: 90%; animation-delay: 0.3s; }
+    .bar:nth-child(5) { height: 60%; animation-delay: 0.4s; }
+    .bar:nth-child(6) { height: 80%; animation-delay: 0.5s; }
+    .bar:nth-child(7) { height: 45%; animation-delay: 0.6s; }
+    .bar:nth-child(8) { height: 95%; animation-delay: 0.7s; }
+    .bar:nth-child(9) { height: 55%; animation-delay: 0.8s; }
+    .bar:nth-child(10) { height: 75%; animation-delay: 0.9s; }
+
+    @keyframes equalize {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.6); }
+    }
+
+    .playing-track {
+      text-align: center;
+    }
+
+    .track-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .track-artist {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Section Styles */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* About Section */
+    .about {
+      background: var(--bg-secondary);
+      border-radius: 30px;
+      margin: 2rem auto;
+      max-width: calc(1400px - 4rem);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .experience-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--accent);
+      color: var(--bg-primary);
+      padding: 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px var(--accent-glow);
+    }
+
+    .experience-badge .years {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .experience-badge .label {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .about-content h3 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .about-content p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .skill-item {
+      background: var(--bg-tertiary);
+      padding: 1.5rem;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .skill-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+    }
+
+    .skill-item .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-item span {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .skill-bar {
+      height: 6px;
+      background: var(--bg-primary);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gradient-2));
+      border-radius: 3px;
+      transition: width 1s ease;
+    }
+
+    /* Portfolio Section */
+    .portfolio-filters {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.8rem 1.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: var(--bg-primary);
+      border-color: var(--accent);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .portfolio-item {
+      background: var(--bg-secondary);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-10px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .portfolio-image {
+      width: 100%;
+      height: 250px;
+      background: var(--bg-tertiary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portfolio-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .portfolio-item:hover .portfolio-image img {
+      transform: scale(1.1);
+    }
+
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+
+    .play-btn {
+      width: 60px;
+      height: 60px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg-primary);
+      font-size: 1.5rem;
+      transform: scale(0.8);
+      transition: transform 0.3s ease;
+    }
+
+    .portfolio-item:hover .play-btn {
+      transform: scale(1);
+    }
+
+    .portfolio-content {
+      padding: 1.5rem;
+    }
+
+    .portfolio-content h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .portfolio-content p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .portfolio-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 0.3rem 0.8rem;
+      background: var(--bg-tertiary);
+      color: var(--accent);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Services Section */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--bg-secondary);
+      padding: 2.5rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--gradient-2));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+    }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--bg-tertiary);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .service-card p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Testimonials */
+    .testimonials-container {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .testimonial-slide {
+      background: var(--bg-secondary);
+      padding: 3rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      text-align: center;
+      display: none;
+    }
+
+    .testimonial-slide.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quote-icon {
+      font-size: 3rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .testimonial-text {
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--gradient-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--bg-primary);
+    }
+
+    .author-info h4 {
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .author-info span {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .testimonial-nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .testimonial-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .testimonial-btn:hover {
+      background: var(--accent);
+      color: var(--bg-primary);
+      border-color: var(--accent);
+    }
+
+    /* Contact Section */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      background: var(--bg-secondary);
+      padding: 3rem;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-info h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .contact-info > p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-item i {
+      width: 50px;
+      height: 50px;
+      background: var(--bg-tertiary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      width: 45px;
+      height: 45px;
+      background: var(--bg-tertiary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      color: var(--bg-primary);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-message {
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .form-message.success {
+      background: rgba(0, 212, 170, 0.1);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      display: block;
+    }
+
+    .form-message.error {
+      background: rgba(255, 71, 87, 0.1);
+      color: #ff4757;
+      border: 1px solid #ff4757;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-nav a:hover {
+      color: var(--accent);
+    }
+
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      background: var(--bg-tertiary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .footer-social a:hover {
+      background: var(--accent);
+      color: var(--bg-primary);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-text .description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-group {
+        justify-content: center;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: var(--bg-primary);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        transition: right 0.3s ease;
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+        z-index: 1001;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-badge {
+        right: 10px;
+        bottom: -10px;
+        padding: 1rem;
+      }
+
+      .experience-badge .years {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Utility */
+    .hidden {
+      display: none;
+    }
+  </style>
+<base target="_blank">
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <nav>
+      <a href="#" class="logo">Joshua Steve</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <canvas class="waveform-container" id="waveformCanvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Joshua Steve</h1>
+        <p class="subtitle">Audio Engineer & Sound Designer</p>
+        <p class="description">Transforming raw recordings into immersive sonic experiences. Specializing in mixing, mastering, and audio post-production for music, podcasts, and film.</p>
+        <div class="cta-group">
+          <a href="#portfolio" class="btn btn-primary">Listen to My Work</a>
+          <a href="#contact" class="btn btn-secondary">Start a Project</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="studio-setup">
+          <div class="studio-content">
+            <div class="freq-bars">
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+            </div>
+            <div class="playing-track">
+              <div class="track-name">Now Mixing</div>
+              <div class="track-artist">Live Session • 48kHz/24bit</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800&q=80" alt="Joshua Steve in Studio">
+        <div class="experience-badge">
+          <span class="years">5+</span>
+          <span class="label">Years Exp.</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <h3>Crafting Sound That Moves People</h3>
+        <p>I'm Joshua, an audio engineer obsessed with the details that make listeners feel something. From intimate acoustic sessions to full-band productions, I bring technical precision and creative intuition to every project.</p>
+        <p>My studio is equipped with industry-standard tools, but my real asset is an ear developed through thousands of hours of critical listening. I don't just balance levels—I sculpt sonic landscapes.</p>
+
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Mixing</span>
+              <span>95%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 95%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Mastering</span>
+              <span>90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 90%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Sound Design</span>
+              <span>85%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 85%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Vocal Production</span>
+              <span>92%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" style="width: 92%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio">
+    <div class="section-header">
+      <h2>Selected Works</h2>
+      <p>A curated collection of recent mixing, mastering, and production projects across genres.</p>
+    </div>
+
+    <div class="portfolio-filters">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="music">Music</button>
+      <button class="filter-btn" data-filter="podcast">Podcast</button>
+      <button class="filter-btn" data-filter="film">Film</button>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-item" data-category="music">
+        <div class="portfolio-image">
+          <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800&q=80" alt="Album Mix">
+          <div class="portfolio-overlay">
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <h3>Midnight Echoes EP</h3>
+          <p>Full production, mixing and mastering for indie rock band. Debut release garnered 500K+ streams.</p>
+          <div class="portfolio-tags">
+            <span class="tag">Mixing</span>
+            <span class="tag">Mastering</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="podcast">
+        <div class="portfolio-image">
+          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=800&q=80" alt="Podcast">
+          <div class="portfolio-overlay">
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <h3>Tech Tomorrow Podcast</h3>
+          <p>Weekly audio post-production including noise reduction, leveling, and theme music composition.</p>
+          <div class="portfolio-tags">
+            <span class="tag">Post-Production</span>
+            <span class="tag">Sound Design</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="film">
+        <div class="portfolio-image">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&q=80" alt="Film">
+          <div class="portfolio-overlay">
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <h3>Urban Stories Documentary</h3>
+          <p>Complete sound design and 5.1 surround mixing for award-winning short documentary.</p>
+          <div class="portfolio-tags">
+            <span class="tag">Sound Design</span>
+            <span class="tag">Surround Mix</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="music">
+        <div class="portfolio-image">
+          <img src="https://images.unsplash.com/photo-1516280440614-6697288d5d38?w=800&q=80" alt="Concert">
+          <div class="portfolio-overlay">
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <h3>Live at The Apollo</h3>
+          <p>Live recording and mix for sold-out concert. Captured the room's energy with 32-track setup.</p>
+          <div class="portfolio-tags">
+            <span class="tag">Live Recording</span>
+            <span class="tag">Mixing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="music">
+        <div class="portfolio-image">
+          <img src="https://images.unsplash.com/photo-1598653222000-6b7b7a552625?w=800&q=80" alt="Studio">
+          <div class="portfolio-overlay">
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <h3>Neon Dreams Album</h3>
+          <p>Electronic pop production with intricate synth layering and vocal processing. 12 tracks.</p>
+          <div class="portfolio-tags">
+            <span class="tag">Production</span>
+            <span class="tag">Vocal Tuning</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-category="podcast">
+        <div class="portfolio-image">
+          <img src="https://images.unsplash.com/photo-1589903308904-1010c2294adc?w=800&q=80" alt="Interview">
+          <div class="portfolio-overlay">
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <h3>CEO Conversations</h3>
+          <p>Remote interview recording setup and post-production for business leadership series.</p>
+          <div class="portfolio-tags">
+            <span class="tag">Remote Recording</span>
+            <span class="tag">Editing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="section-header">
+      <h2>Services</h2>
+      <p>Professional audio solutions tailored to your project's unique needs and budget.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎵</div>
+        <h3>Music Production</h3>
+        <p>Full-scale production from pre-production planning to final master. Recording, arrangement, and sonic direction.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎚️</div>
+        <h3>Mixing</h3>
+        <p>Balanced, dynamic mixes that translate across all playback systems. Unlimited revisions until it's right.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <h3>Mastering</h3>
+        <p>Final polish for streaming platforms, vinyl, or broadcast. Competitive loudness without sacrificing dynamics.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎙️</div>
+        <h3>Podcast Production</h3>
+        <p>Complete post-production including editing, noise reduction, leveling, and theme music.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎬</div>
+        <h3>Film Sound</h3>
+        <p>Dialogue editing, sound design, foley, and surround mixing for independent films and documentaries.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎧</div>
+        <h3>Consulting</h3>
+        <p>Studio design, gear recommendations, workflow optimization, and one-on-one training sessions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="section-header">
+      <h2>Client Words</h2>
+      <p>Feedback from artists and producers I've had the pleasure of working with.</p>
+    </div>
+
+    <div class="testimonials-container">
+      <div class="testimonial-slide active">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">Joshua doesn't just mix tracks—he reveals what's already great in them. Our album went from good to Grammy-contention quality. His ear for detail is unmatched.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MK</div>
+          <div class="author-info">
+            <h4>Marcus Kim</h4>
+            <span>Producer, Velvet Records</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-slide">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">Working with Joshua on our podcast was transformative. He eliminated background noise we thought was permanent and gave us broadcast-ready sound within 48 hours.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SL</div>
+          <div class="author-info">
+            <h4>Sarah Lin</h4>
+            <span>Host, Tech Tomorrow</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-slide">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">The live recording Joshua did for our concert captured the room perfectly. You can hear the audience energy without it overwhelming the mix. Absolute professional.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JR</div>
+          <div class="author-info">
+            <h4>James Rivera</h4>
+            <span>Lead Singer, The Echoes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-nav">
+        <button class="testimonial-btn" id="prevBtn">←</button>
+        <button class="testimonial-btn" id="nextBtn">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="section-header">
+      <h2>Start Your Project</h2>
+      <p>Ready to take your sound to the next level? Let's discuss your vision.</p>
+    </div>
+
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p>Whether you need a single mixed or a full album production, I'm here to help. Reach out and let's create something amazing together.</p>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <i>✉</i>
+            <span>hello@joshuasteve.audio</span>
+          </div>
+          <div class="contact-item">
+            <i>📱</i>
+            <span>+1 (555) 123-4567</span>
+          </div>
+          <div class="contact-item">
+            <i>📍</i>
+            <span>Los Angeles, CA (Remote Worldwide)</span>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter">TW</a>
+          <a href="#" aria-label="LinkedIn">LI</a>
+          <a href="#" aria-label="SoundCloud">SC</a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <input type="text" name="name" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" name="email" placeholder="Your Email" required>
+        </div>
+        <div class="form-group">
+          <select name="service" style="width: 100%; padding: 1rem 1.5rem; background: var(--bg-tertiary); border: 1px solid var(--border); border-radius: 12px; color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 1rem;">
+            <option value="">Select a Service</option>
+            <option value="mixing">Mixing</option>
+            <option value="mastering">Mastering</option>
+            <option value="production">Full Production</option>
+            <option value="podcast">Podcast Production</option>
+            <option value="film">Film Sound</option>
+            <option value="consulting">Consulting</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea name="message" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+        <div class="form-message" id="formMessage"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">Joshua Steve</div>
+      <ul class="footer-nav">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="footer-social">
+        <a href="#">IG</a>
+        <a href="#">TW</a>
+        <a href="#">LI</a>
+        <a href="#">SC</a>
+      </div>
+      <p class="copyright">© 2026 Joshua Steve. All rights reserved. Crafted with precision.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      mobileMenuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+    });
+
+    // Close mobile menu when clicking links
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        mobileMenuBtn.textContent = '☰';
+      });
+    });
+
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Portfolio Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        portfolioItems.forEach(item => {
+          if (filter === 'all' || item.getAttribute('data-category') === filter) {
+            item.style.display = 'block';
+            item.style.animation = 'fadeIn 0.5s ease';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Testimonials Carousel
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      slides.forEach(slide => slide.classList.remove('active'));
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }
+
+    prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+
+    // Auto-advance testimonials
+    setInterval(() => showSlide(currentSlide + 1), 6000);
+
+    // Contact Form Validation
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = contactForm.querySelector('input[name="name"]').value.trim();
+      const email = contactForm.querySelector('input[name="email"]').value.trim();
+      const message = contactForm.querySelector('textarea[name="message"]').value.trim();
+
+      if (!name || !email || !message) {
+        formMessage.textContent = 'Please fill in all required fields.';
+        formMessage.className = 'form-message error';
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        formMessage.textContent = 'Please enter a valid email address.';
+        formMessage.className = 'form-message error';
+        return;
+      }
+
+      // Simulate form submission
+      formMessage.textContent = 'Message sent successfully! I\'ll get back to you within 24 hours.';
+      formMessage.className = 'form-message success';
+      contactForm.reset();
+
+      setTimeout(() => {
+        formMessage.className = 'form-message';
+      }, 5000);
+    });
+
+    // Animated Waveform Canvas
+    const canvas = document.getElementById('waveformCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = 200;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    let time = 0;
+    function drawWaveform() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const lines = 50;
+      const gap = canvas.width / lines;
+
+      for (let i = 0; i < lines; i++) {
+        const x = i * gap;
+        const amplitude = 30 + Math.sin(time + i * 0.1) * 20;
+        const y = canvas.height / 2;
+
+        ctx.beginPath();
+        ctx.moveTo(x, y - amplitude);
+        ctx.lineTo(x, y + amplitude);
+        ctx.strokeStyle = `rgba(0, 212, 170, ${0.1 + Math.sin(time + i * 0.05) * 0.05})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      time += 0.02;
+      requestAnimationFrame(drawWaveform);
+    }
+    drawWaveform();
+
+    // Intersection Observer for skill bars animation
+    const observerOptions = {
+      threshold: 0.5
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.skill-progress').forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0';
+            setTimeout(() => {
+              bar.style.width = width;
+            }, 100);
+          });
+        }
+      });
+    }, observerOptions);
+
+    observer.observe(document.querySelector('.skills-grid'));
+  
+    // Prevent all internal links from opening in new tabs
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.removeAttribute('target');
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Ensure external links (if any) open in new tab, internal in same tab
+    document.querySelectorAll('a').forEach(link => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        // Internal anchor - same tab
+        link.removeAttribute('target');
+      }
+    });
+</script>
+
+</body>
+</html>
